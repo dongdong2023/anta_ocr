@@ -1,0 +1,32 @@
+from utils.onnx_runtime_util import create_session
+
+
+class PredictBase(object):
+    def __init__(self):
+        pass
+
+    def get_onnx_session(self, model_dir, use_gpu=True, gpu_id=0, gpu_mem_gb=2):
+        return create_session(
+            model_dir,
+            use_gpu=use_gpu,
+            gpu_id=gpu_id,
+            gpu_mem_gb=gpu_mem_gb,
+        )
+
+    def get_output_name(self, onnx_session):
+        output_name = []
+        for node in onnx_session.get_outputs():
+            output_name.append(node.name)
+        return output_name
+
+    def get_input_name(self, onnx_session):
+        input_name = []
+        for node in onnx_session.get_inputs():
+            input_name.append(node.name)
+        return input_name
+
+    def get_input_feed(self, input_name, image_numpy):
+        input_feed = {}
+        for name in input_name:
+            input_feed[name] = image_numpy
+        return input_feed

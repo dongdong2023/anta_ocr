@@ -1,0 +1,80 @@
+Camera:
+  camera_num: 5
+  ocr_camera: left
+
+Model:
+  qr_cls:
+    model_path: model_path/qr_cls.onnx
+  seg:
+    model_path: model_path/1_order_detct_m.onnx
+    roi: [0, 0, 5440, 3648]
+    pad: 0
+    imgsz: 1280
+    iou: 0.25
+    conf: 0.25
+  template_cls:
+    model_path: model_path/anta_order_classes_best_ir9.onnx
+  doc_detection:
+    model_path: model_path/3_doc_layout_detection.onnx
+    imgsz: 640
+    iou: 0.25
+    conf: 0.5
+  uvdoc:
+    model_use: true
+    model_path: model_path/4_uvdocnet.onnx
+  angle_cls:
+    model_path: model_path/angle_cls.onnx
+  use_gpu: true
+
+WCS_Server:
+  ip: 127.0.0.1
+  post: 40000
+  ocr_id: 2
+
+DWS_Client:
+  ip: 127.0.0.1
+  post: 2002
+
+FTP_Client:
+  protocol: ftp
+  ip: 127.0.0.1
+  port: 2122
+  username: user
+  password: password
+  passive_mode: true
+  img_ratio: 0.5
+
+QR_image:
+  y_min: 200
+  y_max: 400
+  x_min: 1200
+  x_max: 2000
+
+save_img: true
+order_size: [200000, 500000]
+
+OCR_template:
+  THRESHOLD: 70
+  scanMode_1:
+    EAN:
+      key: ['EAN']
+      direction: left
+      special_rules:
+        pattern: '\d+'
+        total_length: 12
+    Purchase Order No:
+      key: ['Purchase Order No', 'Production No']
+      direction: below
+    Qty Total:
+      key: ['Qty', 'Qty. Total']
+      direction: below
+    Size:
+      key: ['Cust.Size', 'Size']
+      direction: below
+  scanMode_2:
+    Purchase Order No:
+      key: ['Purchase Order No', 'Production No']
+      direction: below
+    Qty Total:
+      key: ['Qty', 'Qty. Total']
+      direction: below
